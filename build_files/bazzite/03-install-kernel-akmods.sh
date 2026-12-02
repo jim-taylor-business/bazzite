@@ -33,10 +33,22 @@ declare -a KERNEL_PACKAGES=(
     "kernel-tools"
 )
 
+
+# for pkg in "${KERNEL_PACKAGES[@]}"; do
+#     echo "    Erasing '${pkg}'..."
+#     rpm --erase "${pkg}" --nodeps
+# done
+
+
 for pkg in "${KERNEL_PACKAGES[@]}"; do
-    echo "    Erasing '${pkg}'..."
-    rpm --erase "${pkg}" --nodeps
+    if rpm -q "${pkg}" &>/dev/null; then
+        echo "    Erasing '${pkg}'..."
+        rpm --erase "${pkg}" --nodeps
+    else
+        echo "    Skipping '${pkg}' (not installed)"
+    fi
 done
+
 
 # -- Cleanup leftover modules --
 # Remove leftover module directories not covered by kernel-* packages.
