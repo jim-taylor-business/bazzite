@@ -97,6 +97,10 @@ rm -rf \
     /etc/subuid- \
     /etc/subgid-
 
+# Refresh the icon cache so that the new icons are picked up
+# https://invent.kde.org/frameworks/kiconthemes/-/merge_requests/222
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+
 # Chunkah
 # See: https://github.com/coreos/chunkah#customizing-the-layers
 assign_chunk() {
@@ -217,7 +221,7 @@ assign_chunk bazzite-hardware-config monthly \
     /usr/lib/modprobe.d/{fw-charge-control,mt7921,new-lg4ff}.conf \
     /usr/lib/systemd/system/cec-{onboot,onpoweroff,onsleep}.service \
     /usr/lib/systemd/system/kmod-sleep-workaround@.service \
-    /usr/lib/udev/hwdb.d/60-keyboard.hwdb \
+    /usr/lib/udev/hwdb.d/59-bazzite-onexplayer-volume.hwdb \
     /usr/lib/udev/rules.d/{30-steamdeck,40-backlights,50-ally-fingerprint,50-ally-x-controller}.rules \
     /usr/lib/udev/rules.d/50-ayaneo-3-controller.rules \
     /usr/lib/udev/rules.d/{50-gpd-win-4-fingerprint,50-gpd-wm2-fingerprint}.rules \
@@ -267,7 +271,7 @@ assign_chunk bazzite-package-management monthly \
     /etc/distrobox/distrobox.ini \
     /etc/dnf/dnf.conf \
     /etc/profile.d/dnf-dummy.sh \
-    /etc/uupd/config.json \
+    /usr/lib/uupd/config.json \
     /usr/bin/{bbrew-helper,bruh,copr,dnf} \
     /usr/libexec/uupd-update \
     /usr/libexec/ogc/os-update \
@@ -302,6 +306,8 @@ assign_chunk bazzite-gamescope-session monthly \
 
 assign_chunk bazzite-audio-config quarterly \
     /usr/lib/systemd/system/{pipewire,wireplumber}-workaround.service \
+    /usr/lib/systemd/user/ac3-surround.service \
+    /usr/share/ublue-os/ac3-surround/asoundrc \
     /usr/lib/tmpfiles.d/wireplumber-workaround.conf \
     /usr/share/alsa/ucm2/codecs/tas2783/init.conf \
     /usr/share/alsa/ucm2/sof-soundwire/tas2783.conf \
